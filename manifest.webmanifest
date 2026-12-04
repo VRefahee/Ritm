@@ -1,0 +1,32 @@
+{
+  "name": "سیستم ریتم — برنامه‌ریزی درسی و مطالعه",
+  "short_name": "سیستم ریتم",
+  "description": "برنامه‌ریزی درسی راحت، خلاصه و نکات امتحانی، آزمون آخر هفته و مدیریت چند پلن مطالعه با قابلیت کار آفلاین.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#0f1117",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

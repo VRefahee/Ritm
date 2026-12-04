@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7C3AED">
+    <title id="doc-title">سیستم ریتم</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261204-6">
+    <script src="theme.js?v=20261204-6"></script>
+</head>
+<body>
+<nav class="navbar no-print">
+    <div class="container">
+        <div class="navbar-inner">
+            <div class="brand">
+                <span id="nav-brand-name"></span>
+                <span class="brand-tag" id="nav-brand-tag"></span>
+            </div>
+            <div class="navbar-actions">
+                <span class="pill pill-ok" id="nav-network-pill">آنلاین</span>
+                <div class="theme-switcher" role="group" aria-label="انتخاب طرح تیره یا روشن">
+                    <button type="button" class="theme-switch-btn" data-theme-choice="dark" id="theme-dark-btn">🌙 تیره</button>
+                    <button type="button" class="theme-switch-btn" data-theme-choice="light" id="theme-light-btn">☀️ روشن</button>
+                </div>
+                <span class="pill pill-info" id="nav-ai-mode"></span>
+            </div>
+        </div>
+
+        <!-- نوار دسترسی سریع ۵ بخش اصلی -->
+        <div class="tab-bar" role="tablist" aria-label="بخش‌های سیستم ریتم">
+            <button type="button" class="tab-btn active" data-tab="tab-intro" id="tab-btn-intro">۱. شروع و پلن‌ها</button>
+            <button type="button" class="tab-btn" data-tab="tab-quiz" id="tab-btn-quiz">۲. ساخت برنامه و فصل‌ها</button>
+            <button type="button" class="tab-btn" data-tab="tab-today" id="tab-btn-today">۳. برنامه امروز و هفته</button>
+            <button type="button" class="tab-btn" data-tab="tab-study" id="tab-btn-study">۴. خلاصه، نکات و آزمون</button>
+            <button type="button" class="tab-btn" data-tab="tab-sub" id="tab-btn-sub">۵. بازچینی، پشتیبان و پشتیبانی</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- تب ۱: شروع و مدیریت چند پلن -->
+    <section class="tab-panel active" id="tab-intro">
+        <div class="hero-card">
+            <span class="eyebrow" id="hero-eyebrow"></span>
+            <h1 id="hero-headline"></h1>
+            <p class="hero-sub" id="hero-subheadline"></p>
+            <div class="hero-actions">
+                <button type="button" class="btn btn-white" id="hero-cta-primary"></button>
+                <button type="button" class="btn btn-ghost-light" id="hero-cta-demo"></button>
+                <button type="button" class="btn btn-ghost-light" id="hero-cta-notes">خلاصه و نکات مهم</button>
+            </div>
+            <ul class="hero-proofs" id="hero-proofs"></ul>
+        </div>
+
+        <!-- کارت مدیریت چند پلن مطالعه یک کاربر -->
+        <section class="card" id="plans-manager-card">
+            <div class="today-header" style="margin-bottom:10px; padding-bottom:10px;">
+                <div>
+                    <h3 style="margin:0; font-size:1.05rem;">پلن‌های مطالعه من (سوییچ سریع)</h3>
+                    <span id="plans-coordination-note" style="font-size:0.83rem; color:var(--muted);">می‌تونی چند پلن (عادی، فشرده، امتحانات، کم‌وقت) بسازی و هر وقت خواستی بینشون جابه‌جا بشی.</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="create-new-plan-btn">+ ساخت پلن جدید</button>
+            </div>
+            <div class="plans-grid" id="plans-list-grid"></div>
+        </section>
+
+        <details class="minimal-details">
+            <summary id="adv-title"></summary>
+            <p id="adv-subtitle" style="margin:0 0 12px; color:var(--muted); font-size:0.88rem;"></p>
+            <div class="grid-2" id="adv-cards"></div>
+        </details>
+
+        <details class="minimal-details">
+            <summary id="how-title"></summary>
+            <div class="grid-3" id="how-steps"></div>
+        </details>
+    </section>
+
+    <!-- تب ۲: ساخت برنامه، انتخاب فصل‌ها و تعیین‌سطح -->
+    <section class="tab-panel" id="tab-quiz">
+        <div class="section-header">
+            <h2 id="quiz-title"></h2>
+            <p id="quiz-subtitle"></p>
+        </div>
+
+        <div class="card">
+            <div id="quiz-setup-box">
+                <div class="grid-2" style="margin-bottom:14px;">
+                    <div>
+                        <label for="plan-name-input">اسم این پلن چی باشه؟</label>
+                        <input type="text" id="plan-name-input" maxlength="50" value="پلن اصلی من" placeholder="مثلاً: پلن امتحانات یا برنامه روزهای شلوغ">
+                    </div>
+                    <div>
+                        <label for="plan-mode-select">مدل و ریتم این پلن</label>
+                        <select id="plan-mode-select"></select>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:14px;">
+                    <div>
+                        <label for="track-select" id="quiz-track-label"></label>
+                        <select id="track-select"></select>
+                    </div>
+                    <div>
+                        <label for="daily-hours-input" id="quiz-hours-label"></label>
+                        <input type="number" id="daily-hours-input" min="1.5" max="12" step="0.5" value="5">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="quiz-subjects-label"></label>
+                    <div class="subject-chips" id="subject-chips"></div>
+                    <div class="custom-subject-bar">
+                        <input type="text" id="custom-subject-input" maxlength="60" placeholder="اسم درس دیگه رو بنویس و اضافه کن (مثلاً معادلات یا زبان عمومی)">
+                        <button type="button" id="add-custom-subject-btn" class="btn btn-outline btn-sm">+ اضافه کردن درس</button>
+                    </div>
+                </div>
+
+                <!-- انتخاب فصل‌های هر درس -->
+                <details class="minimal-details" open style="margin-bottom:14px;">
+                    <summary>انتخاب فصل‌های موردنظر هر درس (برای خلاصه، نکات و برنامه)</summary>
+                    <div id="chapter-selectors-box"></div>
+                </details>
+
+                <div id="quiz-setup-notice"></div>
+
+                <button type="button" id="start-quiz-btn" class="btn btn-primary"></button>
+            </div>
+
+            <div id="quiz-questions-box" style="display:none;">
+                <div id="quiz-questions-list"></div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+                    <button type="button" id="submit-quiz-btn" class="btn btn-accent"></button>
+                    <button type="button" id="reset-quiz-btn" class="btn btn-outline"></button>
+                </div>
+            </div>
+
+            <div id="quiz-result-box" style="display:none;">
+                <h3 style="margin-top:0;" id="quiz-result-title"></h3>
+                <div id="quiz-result-summary"></div>
+                <button type="button" class="btn btn-primary" id="enter-dashboard-btn" style="margin-top:12px;"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- تب ۳: برنامه امروز و کل هفته (مشاهده و چاپ آفلاین + دانلود آنلاین) -->
+    <section class="tab-panel" id="tab-today">
+        <div class="section-header no-print">
+            <h2 id="dash-title"></h2>
+            <p id="dash-subtitle"></p>
+        </div>
+
+        <div class="card no-print" id="dashboard-empty-card">
+            <p style="margin:0 0 12px; color:var(--muted);">
+                هنوز برنامه‌ای تو این پلن نساختی! یه سر برو تب «ساخت برنامه و فصل‌ها» تا با چند تا سوال ساده برنامه‌ت رو بچینیم.
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-go-quiz-btn">بزن بریم ساخت برنامه رایگان</button>
+        </div>
+
+        <div class="card" id="dashboard-active-card" style="display:none;">
+            <div class="stats-bar" id="dash-stats-bar"></div>
+
+            <div class="today-header no-print">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="today-badge" id="dash-today-badge"></span>
+                    <span class="pill pill-info" id="dash-day-counter"></span>
+                    <span class="pill" id="dash-week-pill">هفته ۱</span>
+                    <span class="pill pill-ok" id="dash-active-plan-pill">پلن اصلی</span>
+                </div>
+                <div class="dash-toolbar">
+                    <button type="button" id="toggle-week-view-btn" class="btn btn-outline btn-sm">دیدن کل هفته (آفلاین)</button>
+                    <button type="button" id="print-plan-btn" class="btn btn-outline btn-sm">چاپ آفلاین / PDF</button>
+                    <button type="button" id="download-html-btn" class="btn btn-outline btn-sm">دانلود آنلاین برنامه هفتگی</button>
+                    <button type="button" id="dash-go-study-btn" class="btn btn-outline btn-sm">خلاصه و نکات این درس‌ها</button>
+                    <button type="button" id="dash-rebuild-btn" class="btn btn-outline btn-sm"></button>
+                </div>
+            </div>
+
+            <div id="dash-rollover-notice" class="no-print"></div>
+            <div id="dash-download-notice" class="no-print"></div>
+
+            <div id="dash-locked-box" class="no-print" style="display:none;">
+                <div class="notice-box notice-warn">
+                    <strong id="dash-locked-title"></strong>
+                    <p style="margin:6px 0 12px;" id="dash-locked-text"></p>
+                    <button type="button" id="dash-unlock-demo-btn" class="btn btn-accent btn-sm"></button>
+                </div>
+            </div>
+
+            <div id="dash-today-content" class="no-print">
+                <div class="task-list" id="dash-task-list"></div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" id="dash-rollover-btn" class="btn btn-primary"></button>
+                    <button type="button" id="dash-next-day-btn" class="btn btn-outline btn-sm"></button>
+                    <button type="button" id="dash-prev-day-btn" class="btn btn-outline btn-sm"></button>
+                </div>
+            </div>
+
+            <div id="dash-full-week-view" style="display:none; margin-top:16px;"></div>
+        </div>
+    </section>
+
+    <!-- تب ۴: خلاصه، تعریف‌های مهم، نکات امتحانی و آزمون آخر هفته -->
+    <section class="tab-panel" id="tab-study">
+        <div class="section-header no-print">
+            <h2>خلاصه، نکات مهم و آزمون آخر هفته</h2>
+            <p>بر اساس درس‌ها و فصل‌هایی که انتخاب کردی، تعریف‌ها و نکات کلیدی رو ببین و آخر هفته خودتو با سوالای تحلیلی بسنج.</p>
+        </div>
+
+        <div class="subtabs no-print">
+            <button type="button" class="btn btn-primary btn-sm" id="subtab-notes-btn">خلاصه و نکات مهم</button>
+            <button type="button" class="btn btn-outline btn-sm" id="subtab-exam-btn">آزمون آخر هفته (مفهومی و تحلیلی)</button>
+        </div>
+
+        <!-- بخش ۱: خلاصه، تعریف‌های مهم و نکات امتحانی -->
+        <section class="card" id="notes-card">
+            <div class="today-header no-print" style="margin-bottom:12px; padding-bottom:10px;">
+                <div>
+                    <h3 style="margin:0; font-size:1.06rem;">خلاصه و نکات مهم (فصل‌های انتخابی تو)</h3>
+                    <span id="notes-scope-label" style="font-size:0.83rem; color:var(--muted);">تعریف‌های امتحانی و نکات پرتکرار درس‌های انتخاب‌شده</span>
+                </div>
+                <div class="dash-toolbar">
+                    <button type="button" id="download-notes-html-btn" class="btn btn-primary btn-sm">دانلود آنلاین صفحه HTML خوش‌طرح</button>
+                    <button type="button" id="print-notes-pdf-btn" class="btn btn-outline btn-sm">خروجی PDF تعریف‌ها و نکات (آنلاین)</button>
+                </div>
+            </div>
+
+            <div id="notes-online-notice" class="no-print"></div>
+            <div id="notes-content"></div>
+        </section>
+
+        <!-- بخش ۲: آزمون آخر هفته (فراتر از خلاصه و نکات) -->
+        <section class="card no-print" id="weekend-exam-card" style="display:none;">
+            <div class="today-header" style="margin-bottom:12px; padding-bottom:10px;">
+                <div>
+                    <h3 style="margin:0; font-size:1.06rem;">آزمون آخر هفته (فراتر از خلاصه و نکات)</h3>
+                    <span style="font-size:0.83rem; color:var(--muted);">سوال‌های ترکیبی از فهم مفهومی، تحلیل مسئله و مرور؛ برای اینکه ببینی واقعاً مسلط شدی یا نه.</span>
+                </div>
+                <button type="button" id="start-weekend-exam-btn" class="btn btn-primary btn-sm">شروع / ساخت آزمون جدید</button>
+            </div>
+
+            <div id="weekend-exam-empty" class="notice-box notice-info">
+                روی دکمه «شروع / ساخت آزمون جدید» بزن تا بر اساس درس‌ها و فصل‌های همین پلن، سوال‌های مفهومی و تحلیلی برات ساخته بشن!
+            </div>
+
+            <div id="weekend-exam-body" style="display:none;">
+                <div id="weekend-exam-questions"></div>
+                <button type="button" id="submit-weekend-exam-btn" class="btn btn-accent" style="margin-top:8px;">ثبت جواب‌ها و دیدن تحلیل آخر هفته</button>
+            </div>
+
+            <div id="weekend-exam-result" style="margin-top:14px;"></div>
+        </section>
+    </section>
+
+    <!-- تب ۵: بازچینی هفته، پشتیبان/PWA و پشتیبانی مستقیم -->
+    <section class="tab-panel" id="tab-sub">
+        <div class="section-header">
+            <h2 id="sub-title"></h2>
+            <p id="sub-subtitle"></p>
+        </div>
+
+        <div class="notice-box notice-info" id="sub-status-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <span id="sub-status-text"></span>
+            <button type="button" id="sub-deactivate-btn" class="btn btn-outline btn-sm" style="display:none;"></button>
+        </div>
+
+        <div class="grid-3" id="sub-plans-grid" style="margin-bottom:16px; display:none;"></div>
+
+        <!-- بازچینی پایان هفته -->
+        <section class="card" id="checkin-card">
+            <h3 style="margin:0 0 6px; font-size:1.06rem;">چک‌آپ آخر هفته و چیدن هفته جدید</h3>
+            <p style="margin:0 0 14px; color:var(--muted); font-size:0.88rem;">
+                آخر هفته بهمون بگو تو هر درس چطور پیش رفتی تا برنامه هفته جدید رو دقیق‌تر و سبک‌تر یا سریع‌تر برات بچینیم.
+            </p>
+
+            <div id="checkin-empty-note" style="display:none;">
+                <p style="margin:0 0 10px; color:var(--muted); font-size:0.88rem;">
+                    اول باید یه برنامه بسازی تا آخر هفته بتونی همینجا بازچینی‌ش کنی.
+                </p>
+                <button type="button" class="btn btn-primary btn-sm" id="checkin-go-quiz-btn">ساخت اولین برنامه</button>
+            </div>
+
+            <div id="checkin-form-wrap" style="display:none;">
+                <div id="checkin-courses-list"></div>
+                <div style="margin:12px 0;">
+                    <label for="checkin-feedback-input">یه توضیح کوچیک درباره این هفته‌ت (اختیاری)</label>
+                    <input type="text" id="checkin-feedback-input" maxlength="200" placeholder="مثلاً: وسط هفته امتحان داشتم یا فلان درس زمان بیشتری برد">
+                </div>
+                <div id="checkin-notice"></div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" id="checkin-next-week-btn" class="btn btn-primary">بریم هفته بعد با برنامه جدید</button>
+                    <button type="button" id="checkin-replan-btn" class="btn btn-outline">همین هفته رو از نو بچین</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- نسخه نصبی موبایل (PWA)، پشتیبان‌گیری و راهنمای تغییر آدرس -->
+        <section class="card" id="backup-card">
+            <h3 style="margin:0 0 6px; font-size:1.06rem;">نصب رو گوشی (آفلاین)، پشتیبان‌گیری و تغییر آدرس سایت</h3>
+            <p style="margin:0 0 10px; color:var(--muted); font-size:0.88rem;">
+                برنامه هفتگیت تو گوشی ذخیره می‌شه تا وسط هفته بدون اینترنت هم کل هفته رو ببینی و چاپ کنی!
+            </p>
+            <div class="notice-box notice-info" style="font-size:0.84rem; margin-bottom:12px;">
+                <strong>نکته مهم اگه آدرس سایت عوض شد:</strong> چون سایت بدون سرور کار می‌کنه، اطلاعاتت روی همین آدرس دامنه تو مرورگرت ذخیره می‌شن. اگه یه روزی آدرس سایت تغییر کرد، اول اینجا دکمه <strong>«خروجی فایل پشتیبان (JSON)»</strong> رو بزن و رو آدرس جدید <strong>«وارد کردن فایل پشتیبان»</strong> رو بزن تا کل پلن‌ها، تیک‌ها و برنامه‌ت عین روز اول برگردن!
+            </div>
+
+            <div id="backup-notice"></div>
+            <div class="backup-actions" style="margin-bottom:10px;">
+                <button type="button" id="pwa-install-btn" class="btn btn-accent btn-sm" style="display:none;">نصب برنامه رو صفحه اصلی گوشی (PWA)</button>
+                <button type="button" id="export-backup-btn" class="btn btn-primary btn-sm">خروجی فایل پشتیبان (JSON)</button>
+                <button type="button" id="import-backup-btn" class="btn btn-outline btn-sm">وارد کردن فایل پشتیبان</button>
+                <input type="file" id="import-backup-file" accept=".json,application/json" style="display:none;">
+                <button type="button" id="reset-local-btn" class="btn btn-outline btn-sm">پاک کردن داده‌های این مرورگر</button>
+                <button type="button" class="btn btn-outline btn-sm" id="sub-go-today-btn">برگشت به میز کار امروز</button>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted);">
+                <strong>نصب رو آیفون (Safari) یا مرورگر گوشی:</strong> تو آیفون دکمه Share (مربع و فلش بالا) رو بزن و «Add to Home Screen» رو انتخاب کن؛ تو کروم اندروید هم از منوی سه‌نقطه گزینه «Install app / افزودن به صفحه اصلی» میاد.
+            </div>
+
+            <div id="reset-confirm-row" class="notice-box notice-warn" style="display:none; margin-top:12px; margin-bottom:0;">
+                <span>مطمئنی می‌خوای کل پلن‌ها، برنامه‌ها و تیک‌های ذخیره‌شده تو این مرورگر پاک بشن؟</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                    <button type="button" id="confirm-reset-yes-btn" class="btn btn-accent btn-sm">آره، پاکش کن</button>
+                    <button type="button" id="confirm-reset-no-btn" class="btn btn-outline btn-sm">نه، بیخیال</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- گزارش مشکل یا پیشنهاد بهبود (چت مستقیم در نسخه وب یا اپلیکیشن تلگرام و روبیکا) -->
+        <section class="card" id="feedback-card">
+            <h3 style="margin:0 0 6px; font-size:1.06rem;">اگه مشکلی دیدی یا پیشنهادی داری، مستقیم بگو!</h3>
+            <p style="margin:0 0 12px; color:var(--muted); font-size:0.88rem;">
+                لازم نیست هیچ فرمی پر کنی؛ مستقیم وارد چت شخصی بشو و پیامتو بفرست. روی کامپیوتر می‌تونی مستقیم از نسخه وب هم استفاده کنی.
+            </p>
+            <div class="backup-actions">
+                <a id="direct-telegram-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">تلگرام وب (مستقیم به پی‌وی)</a>
+                <a id="direct-rubika-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">روبیکا (مستقیم به پی‌وی)</a>
+                <a id="direct-rubika-web-link" href="https://web.rubika.ir/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">نسخه وب روبیکا</a>
+                <a id="direct-telegram-app-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">اپلیکیشن تلگرام</a>
+            </div>
+            <div id="direct-handles-hint" style="margin-top:10px; font-size:0.82rem; color:var(--muted);"></div>
+        </section>
+    </section>
+</main>
+
+<footer class="no-print">
+    <div class="container">
+        <div id="footer-note"></div>
+        <div class="backup-actions" style="justify-content:center; margin-top:10px;">
+            <span style="font-size:0.82rem; color:var(--muted);">مشکل یا پیشنهادی داری؟ مستقیم پیام بده:</span>
+            <a id="footer-telegram-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">تلگرام وب</a>
+            <a id="footer-rubika-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">روبیکا</a>
+        </div>
+    </div>
+</footer>
+
+<script defer src="copy.js?v=20261204-6"></script>
+<script defer src="study_notes_data.js?v=20261204-6"></script>
+<script defer src="ai_service.js?v=20261204-6"></script>
+<script defer src="subscription_service.js?v=20261204-6"></script>
+<script defer src="app.js?v=20261204-6"></script>
+</body>
+</html>
