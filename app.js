@@ -92,13 +92,18 @@
             b.classList.toggle('active', active);
             b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        document.querySelectorAll('.mobile-nav-btn').forEach((b) => {
+            const active = b.dataset.tab === tabId;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-current', active ? 'page' : 'false');
+        });
         document.querySelectorAll('.tab-panel').forEach((p) => {
             p.classList.toggle('active', p.id === tabId);
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
+    document.querySelectorAll('.tab-btn, .mobile-nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 

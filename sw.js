@@ -1,14 +1,14 @@
-const CACHE_NAME = 'rhythm-pwa-v20261205-4';
+const CACHE_NAME = 'rhythm-pwa-v20261205-5';
 const APP_SHELL = [
     './',
     './index.html',
-    './style.css?v=20261205-4',
-    './theme.js?v=20261205-4',
-    './copy.js?v=20261205-4',
-    './study_notes_data.js?v=20261205-4',
-    './ai_service.js?v=20261205-4',
-    './subscription_service.js?v=20261205-4',
-    './app.js?v=20261205-4',
+    './style.css?v=20261205-5',
+    './theme.js?v=20261205-5',
+    './copy.js?v=20261205-5',
+    './study_notes_data.js?v=20261205-5',
+    './ai_service.js?v=20261205-5',
+    './subscription_service.js?v=20261205-5',
+    './app.js?v=20261205-5',
     './manifest.webmanifest',
     './icon-192.png',
     './icon-512.png',

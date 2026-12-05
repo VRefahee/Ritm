@@ -1247,7 +1247,215 @@ footer {
     background: var(--warn-soft);
 }
 
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 12px;
+    }
+    .navbar-inner {
+        padding: 8px 0;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
+    .brand {
+        font-size: 0.96rem;
+        gap: 6px;
+        min-width: 0;
+    }
+    .brand-tag,
+    .brand-subtle,
+    #nav-network-pill {
+        display: none;
+    }
+    .navbar-actions {
+        gap: 6px;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+    }
+    .install-nav-btn {
+        padding: 5px 10px;
+        font-size: 0.74rem;
+    }
+    .theme-switch-btn {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+    }
+    .tab-bar {
+        display: none;
+    }
+    .tab-panel {
+        padding: 14px 0 20px;
+    }
+    .hero-card {
+        padding: 16px 14px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+    }
+    .eyebrow {
+        font-size: 0.72rem;
+        padding: 3px 10px;
+        margin-bottom: 8px;
+    }
+    .hero-card h1 {
+        font-size: 1.18rem;
+        line-height: 1.42;
+        margin-bottom: 6px;
+    }
+    .hero-sub {
+        font-size: 0.84rem;
+        line-height: 1.66;
+        margin-bottom: 8px;
+    }
+    .hero-overview-list {
+        font-size: 0.8rem;
+        line-height: 1.62;
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+    .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    #hero-cta-primary {
+        grid-column: 1 / -1;
+        min-height: 44px;
+    }
+    #hero-install-btn {
+        display: none !important;
+    }
+    .hero-actions .btn {
+        padding: 9px 10px;
+        font-size: 0.84rem;
+    }
+    .card,
+    .compact-card {
+        padding: 15px 14px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+    }
+    .section-header h2 {
+        font-size: 1.1rem;
+    }
+    .quick-hub-grid {
+        gap: 8px;
+    }
+    .quick-tile {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 10px;
+        min-height: 48px;
+    }
+    .quick-icon {
+        font-size: 1.05rem;
+        flex-shrink: 0;
+    }
+    .quick-label {
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+    .stats-bar {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+    .stat-box {
+        padding: 9px 10px;
+    }
+    .stat-box strong {
+        font-size: 0.92rem;
+    }
+    .dash-toolbar,
+    .subtabs,
+    #backup-card .backup-actions,
+    #feedback-card .backup-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+    .dash-toolbar .btn,
+    .subtabs .btn,
+    #backup-card .backup-actions .btn,
+    #feedback-card .backup-actions .btn {
+        width: 100%;
+        min-height: 38px;
+        padding: 7px 8px;
+        font-size: 0.79rem;
+    }
+    .task-item {
+        padding: 11px 12px;
+        gap: 8px;
+    }
+    .task-checkbox {
+        width: 22px;
+        height: 22px;
+    }
+    .week-day-card {
+        overflow-x: auto;
+    }
+    footer {
+        padding: 16px 0 calc(84px + env(safe-area-inset-bottom));
+    }
+    .footer-links {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2px;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        background: var(--navbar-bg);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.22);
+    }
+    .mobile-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 2px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mobile-nav-btn.active {
+        background: var(--primary-soft);
+        color: var(--primary-text);
+    }
+    .mobile-nav-icon {
+        font-size: 1.05rem;
+        line-height: 1.1;
+    }
+    .mobile-nav-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+}
+
 @media print {
+    .mobile-bottom-nav {
+        display: none !important;
+    }
     body {
         background: #ffffff !important;
         color: #0f172a !important;

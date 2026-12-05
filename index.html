@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261205-4">
-    <script src="theme.js?v=20261205-4"></script>
+    <link rel="stylesheet" href="style.css?v=20261205-5">
+    <script src="theme.js?v=20261205-5"></script>
 </head>
 <body>
 <nav class="navbar no-print">
@@ -451,7 +451,7 @@
 <footer class="no-print">
     <div class="container">
         <div id="footer-note"></div>
-        <div class="backup-actions" style="justify-content:center; margin-top:10px;">
+        <div class="backup-actions footer-links" style="justify-content:center; margin-top:10px;">
             <span style="font-size:0.82rem; color:var(--muted);">ارتباط مستقیم:</span>
             <a id="footer-telegram-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">تلگرام وب</a>
             <a id="footer-rubika-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">روبیکا</a>
@@ -459,10 +459,34 @@
     </div>
 </footer>
 
-<script defer src="copy.js?v=20261205-4"></script>
-<script defer src="study_notes_data.js?v=20261205-4"></script>
-<script defer src="ai_service.js?v=20261205-4"></script>
-<script defer src="subscription_service.js?v=20261205-4"></script>
-<script defer src="app.js?v=20261205-4"></script>
+<!-- نوار ناوبری پایین مخصوص موبایل (همه ۵ بخش همیشه در دسترس) -->
+<nav class="mobile-bottom-nav no-print" id="mobile-bottom-nav" aria-label="ناوبری سریع موبایل">
+    <button type="button" class="mobile-nav-btn active" data-tab="tab-intro">
+        <span class="mobile-nav-icon">🏠</span>
+        <span class="mobile-nav-label">شروع</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-quiz">
+        <span class="mobile-nav-icon">🎯</span>
+        <span class="mobile-nav-label">برنامه‌ساز</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-today">
+        <span class="mobile-nav-icon">📋</span>
+        <span class="mobile-nav-label">امروز</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-study">
+        <span class="mobile-nav-icon">📝</span>
+        <span class="mobile-nav-label">خلاصه</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="tab-sub">
+        <span class="mobile-nav-icon">⚙️</span>
+        <span class="mobile-nav-label">پشتیبان</span>
+    </button>
+</nav>
+
+<script defer src="copy.js?v=20261205-5"></script>
+<script defer src="study_notes_data.js?v=20261205-5"></script>
+<script defer src="ai_service.js?v=20261205-5"></script>
+<script defer src="subscription_service.js?v=20261205-5"></script>
+<script defer src="app.js?v=20261205-5"></script>
 </body>
 </html>
