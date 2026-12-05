@@ -750,8 +750,8 @@
         fullWeekVisible = !fullWeekVisible;
         document.getElementById('dash-full-week-view').style.display = fullWeekVisible ? 'block' : 'none';
         document.getElementById('toggle-week-view-btn').textContent = fullWeekVisible
-            ? 'بستن جدول کل هفته'
-            : 'دیدن کل هفته (آفلاین)';
+            ? 'بستن کل هفته'
+            : 'دیدن کل هفته';
     });
 
     // چاپ آفلاین کل هفته (بدون نیاز به اینترنت)
@@ -859,6 +859,68 @@
     document.getElementById('dash-rebuild-btn').addEventListener('click', () => {
         const activePlan = getActivePlan();
         openNewPlanSetup(activePlan ? activePlan.name : 'پلن اصلی من');
+    });
+
+    function navigateQuickTarget(target) {
+        if (target === 'quiz') {
+            switchTab('tab-quiz');
+            return;
+        }
+        if (target === 'today') {
+            fullWeekVisible = false;
+            document.getElementById('dash-full-week-view').style.display = 'none';
+            document.getElementById('toggle-week-view-btn').textContent = 'دیدن کل هفته';
+            switchTab('tab-today');
+            return;
+        }
+        if (target === 'week') {
+            fullWeekVisible = true;
+            document.getElementById('dash-full-week-view').style.display = 'block';
+            document.getElementById('toggle-week-view-btn').textContent = 'بستن کل هفته';
+            switchTab('tab-today');
+            const activePlan = getActivePlan();
+            if (activePlan && activePlan.weeklyPlan) {
+                requestAnimationFrame(() => {
+                    const weekEl = document.getElementById('dash-full-week-view');
+                    if (weekEl) weekEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+            return;
+        }
+        if (target === 'notes') {
+            switchTab('tab-study');
+            showStudySubTab('notes');
+            return;
+        }
+        if (target === 'exam') {
+            switchTab('tab-study');
+            showStudySubTab('exam');
+            return;
+        }
+        if (target === 'plans') {
+            const plansCard = document.getElementById('plans-manager-card');
+            if (plansCard) plansCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        if (target === 'backup') {
+            switchTab('tab-sub');
+            requestAnimationFrame(() => {
+                const el = document.getElementById('backup-card');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            return;
+        }
+        if (target === 'support') {
+            switchTab('tab-sub');
+            requestAnimationFrame(() => {
+                const el = document.getElementById('feedback-card');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+    }
+
+    document.querySelectorAll('[data-quick-go]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateQuickTarget(btn.dataset.quickGo));
     });
 
     // ساخت پلن نمونه آماده از هیرو
@@ -1376,7 +1438,7 @@
         const gridEl = document.getElementById('sub-plans-grid');
 
         if (!billingEnabled) {
-            if (tabSubBtn) tabSubBtn.textContent = '۵. بازچینی، پشتیبان و پشتیبانی';
+            if (tabSubBtn) tabSubBtn.textContent = 'پشتیبان و پشتیبانی';
             if (subTitleEl) subTitleEl.textContent = COPY.subscription.sectionTitle;
             if (subSubtitleEl) subSubtitleEl.textContent = COPY.subscription.sectionSubtitle;
             document.getElementById('sub-status-text').textContent = COPY.subscription.statusFreeText;
