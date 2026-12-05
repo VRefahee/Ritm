@@ -113,6 +113,10 @@
         document.getElementById('hero-eyebrow').textContent = COPY.hero.eyebrow;
         document.getElementById('hero-headline').textContent = COPY.hero.headline;
         document.getElementById('hero-subheadline').textContent = COPY.hero.subheadline;
+        const overviewEl = document.getElementById('hero-overview-list');
+        if (overviewEl && Array.isArray(COPY.hero.overviewPoints)) {
+            overviewEl.innerHTML = COPY.hero.overviewPoints.map((p) => `<li>${esc(p)}</li>`).join('');
+        }
         document.getElementById('hero-cta-primary').textContent = COPY.hero.primaryCta;
         document.getElementById('hero-cta-demo').textContent = COPY.hero.secondaryCta;
         document.getElementById('hero-proofs').innerHTML = COPY.hero.proofPoints
@@ -1516,20 +1520,44 @@
         }
     }
 
-    // ۱۳. ثبت PWA (Service Worker و نصب برنامه در بالای صفحه اول و مرورگرها)
+    // ۱۳. ثبت PWA (Service Worker و دکمه نصب برنامه در هدر و صفحه اول)
     function initPWA() {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
+        const INSTALL_MARK_KEY = 'rhythm_pwa_installed';
+        const topBtn = document.getElementById('top-install-btn');
+        const heroInstallBtn = document.getElementById('hero-install-btn');
+        const backupInstallBtn = document.getElementById('pwa-install-btn');
         const installBtns = document.querySelectorAll('[data-install-trigger]');
         const guideBox = document.getElementById('top-install-guide');
-        const isStandalone =
-            window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-        function setInstallButtonsVisible(visible) {
-            installBtns.forEach((btn) => {
-                btn.style.display = visible ? 'inline-flex' : 'none';
-            });
+        function isAppInstalled() {
+            let marked = false;
+            try {
+                marked = localStorage.getItem(INSTALL_MARK_KEY) === '1';
+            } catch (e) {}
+            return (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.navigator.standalone === true ||
+                marked
+            );
+        }
+
+        function applyInstallUIState() {
+            const installed = isAppInstalled();
+            if (topBtn) {
+                topBtn.style.display = 'inline-flex';
+                topBtn.classList.toggle('installed', installed);
+                topBtn.textContent = installed ? '✓ نصب‌شده' : 'نصب برنامه';
+            }
+            if (heroInstallBtn) {
+                heroInstallBtn.style.display = installed ? 'none' : 'inline-flex';
+            }
+            if (backupInstallBtn) {
+                backupInstallBtn.style.display = 'inline-flex';
+                backupInstallBtn.textContent = installed ? '✓ برنامه نصب‌شده است' : 'نصب برنامه (PWA)';
+            }
         }
 
         function showInstallGuide(customText) {
@@ -1539,8 +1567,8 @@
             const guideHtml = customText
                 ? `<span>${esc(customText)}</span>`
                 : isIOS
-                  ? `<span>تو آیفون و آیپد، پایین صفحه دکمه <strong>Share</strong> (مربع با فلش بالا) رو بزن و گزینه <strong>Add to Home Screen</strong> رو انتخاب کن تا برنامه مستقیم رو صفحه گوشیت نصب بشه.</span>`
-                  : `<span>اگه پنجره نصب خودکار باز نشد، از منوی سه‌نقطه مرورگر (بالا یا پایین صفحه) گزینه <strong>Install app / نصب برنامه</strong> یا <strong>افزودن به صفحه اصلی</strong> رو بزن.</span>`;
+                  ? `<span>تو آیفون و آیپد، دکمه <strong>Share</strong> (مربع با فلش بالا) رو بزن و گزینه <strong>Add to Home Screen</strong> رو انتخاب کن تا برنامه مستقیم رو گوشیت نصب بشه.</span>`
+                  : `<span>از منوی مرورگر (آیکون سه‌نقطه بالا یا پایین) گزینه <strong>Add to Home Screen / نصب برنامه</strong> رو بزن تا آیکون برنامه روی گوشی یا دسکتاپ اضافه بشه.</span>`;
 
             guideBox.innerHTML = `
                 <div class="install-guide-head">
@@ -1558,33 +1586,39 @@
             }
         }
 
-        if (isStandalone) {
-            setInstallButtonsVisible(false);
-            return;
-        }
-        setInstallButtonsVisible(true);
+        applyInstallUIState();
 
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
-            setInstallButtonsVisible(true);
+            applyInstallUIState();
         });
 
         window.addEventListener('appinstalled', () => {
             deferredInstallPrompt = null;
-            setInstallButtonsVisible(false);
+            try {
+                localStorage.setItem(INSTALL_MARK_KEY, '1');
+            } catch (e) {}
+            applyInstallUIState();
             showInstallGuide('عالی! برنامه با موفقیت نصب شد و الان می‌تونی از آیکون روی گوشی یا دسکتاپ بازش کنی.');
         });
 
         installBtns.forEach((btn) => {
             btn.addEventListener('click', async () => {
+                if (isAppInstalled()) {
+                    showInstallGuide('برنامه از قبل روی دستگاهت نصبه و راحت می‌تونی از آیکون صفحه اصلی بازش کنی.');
+                    return;
+                }
                 if (deferredInstallPrompt) {
                     deferredInstallPrompt.prompt();
                     try {
                         const choice = await deferredInstallPrompt.userChoice;
                         if (choice && choice.outcome === 'accepted') {
                             deferredInstallPrompt = null;
-                            setInstallButtonsVisible(false);
+                            try {
+                                localStorage.setItem(INSTALL_MARK_KEY, '1');
+                            } catch (e) {}
+                            applyInstallUIState();
                             return;
                         }
                     } catch (e) {}
