@@ -141,6 +141,48 @@ button, input, select, textarea {
     flex-wrap: wrap;
 }
 
+.install-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.install-nav-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--btn-accent-text);
+}
+
+.install-guide-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.8;
+}
+
+.install-guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
 .theme-switcher {
     display: inline-flex;
     align-items: center;

@@ -1516,28 +1516,84 @@
         }
     }
 
-    // ۱۳. ثبت PWA (Service Worker و دکمه نصب روی گوشی)
+    // ۱۳. ثبت PWA (Service Worker و نصب برنامه در بالای صفحه اول و مرورگرها)
     function initPWA() {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
-        const installBtn = document.getElementById('pwa-install-btn');
+        const installBtns = document.querySelectorAll('[data-install-trigger]');
+        const guideBox = document.getElementById('top-install-guide');
+        const isStandalone =
+            window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        function setInstallButtonsVisible(visible) {
+            installBtns.forEach((btn) => {
+                btn.style.display = visible ? 'inline-flex' : 'none';
+            });
+        }
+
+        function showInstallGuide(customText) {
+            if (!guideBox) return;
+            switchTab('tab-intro');
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+            const guideHtml = customText
+                ? `<span>${esc(customText)}</span>`
+                : isIOS
+                  ? `<span>تو آیفون و آیپد، پایین صفحه دکمه <strong>Share</strong> (مربع با فلش بالا) رو بزن و گزینه <strong>Add to Home Screen</strong> رو انتخاب کن تا برنامه مستقیم رو صفحه گوشیت نصب بشه.</span>`
+                  : `<span>اگه پنجره نصب خودکار باز نشد، از منوی سه‌نقطه مرورگر (بالا یا پایین صفحه) گزینه <strong>Install app / نصب برنامه</strong> یا <strong>افزودن به صفحه اصلی</strong> رو بزن.</span>`;
+
+            guideBox.innerHTML = `
+                <div class="install-guide-head">
+                    <strong>📲 راهنمای نصب سریع برنامه</strong>
+                    <button type="button" class="btn btn-outline btn-sm" id="close-install-guide-btn" style="padding:3px 9px; font-size:0.76rem;">بستن</button>
+                </div>
+                ${guideHtml}
+            `;
+            guideBox.style.display = 'block';
+            const closeBtn = document.getElementById('close-install-guide-btn');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    guideBox.style.display = 'none';
+                });
+            }
+        }
+
+        if (isStandalone) {
+            setInstallButtonsVisible(false);
+            return;
+        }
+        setInstallButtonsVisible(true);
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
-            if (installBtn) installBtn.style.display = 'inline-flex';
+            setInstallButtonsVisible(true);
         });
-        if (installBtn) {
-            installBtn.addEventListener('click', async () => {
-                if (!deferredInstallPrompt) return;
-                deferredInstallPrompt.prompt();
-                try {
-                    await deferredInstallPrompt.userChoice;
-                } catch (e) {}
-                deferredInstallPrompt = null;
-                installBtn.style.display = 'none';
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            setInstallButtonsVisible(false);
+            showInstallGuide('عالی! برنامه با موفقیت نصب شد و الان می‌تونی از آیکون روی گوشی یا دسکتاپ بازش کنی.');
+        });
+
+        installBtns.forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    try {
+                        const choice = await deferredInstallPrompt.userChoice;
+                        if (choice && choice.outcome === 'accepted') {
+                            deferredInstallPrompt = null;
+                            setInstallButtonsVisible(false);
+                            return;
+                        }
+                    } catch (e) {}
+                    deferredInstallPrompt = null;
+                    return;
+                }
+                showInstallGuide('');
             });
-        }
+        });
     }
 
     // راه‌اندازی اولیه

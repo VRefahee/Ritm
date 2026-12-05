@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261205-1">
-    <script src="theme.js?v=20261205-1"></script>
+    <link rel="stylesheet" href="style.css?v=20261205-2">
+    <script src="theme.js?v=20261205-2"></script>
 </head>
 <body>
 <nav class="navbar no-print">
@@ -23,6 +23,7 @@
                 <span class="brand-subtle" id="nav-ai-mode"></span>
             </div>
             <div class="navbar-actions">
+                <button type="button" class="install-nav-btn" id="top-install-btn" data-install-trigger>📲 نصب برنامه</button>
                 <span class="pill pill-ok" id="nav-network-pill">آنلاین</span>
                 <div class="theme-switcher" role="group" aria-label="انتخاب طرح تیره یا روشن">
                     <button type="button" class="theme-switch-btn" data-theme-choice="dark" id="theme-dark-btn">🌙 تیره</button>
@@ -53,9 +54,11 @@
             </div>
             <div class="hero-actions">
                 <button type="button" class="btn btn-white" id="hero-cta-primary"></button>
+                <button type="button" class="btn btn-accent" id="hero-install-btn" data-install-trigger>📲 نصب برنامه رو گوشی / دسکتاپ</button>
                 <button type="button" class="btn btn-ghost-light" id="hero-cta-demo"></button>
                 <button type="button" class="btn btn-ghost-light" id="hero-cta-notes">خلاصه و نکات</button>
             </div>
+            <div id="top-install-guide" class="install-guide-box" style="display:none;"></div>
 
             <details class="inline-help hero-help">
                 <summary>راهنما: این روش چجوری کار می‌کنه؟</summary>
@@ -394,7 +397,7 @@
 
             <div id="backup-notice"></div>
             <div class="backup-actions" style="margin-bottom:12px;">
-                <button type="button" id="pwa-install-btn" class="btn btn-accent btn-sm" style="display:none;">نصب برنامه (PWA)</button>
+                <button type="button" id="pwa-install-btn" data-install-trigger class="btn btn-accent btn-sm">نصب برنامه (PWA)</button>
                 <button type="button" id="export-backup-btn" class="btn btn-primary btn-sm">خروجی پشتیبان (JSON)</button>
                 <button type="button" id="import-backup-btn" class="btn btn-outline btn-sm">وارد کردن پشتیبان</button>
                 <input type="file" id="import-backup-file" accept=".json,application/json" style="display:none;">
@@ -455,10 +458,10 @@
     </div>
 </footer>
 
-<script defer src="copy.js?v=20261205-1"></script>
-<script defer src="study_notes_data.js?v=20261205-1"></script>
-<script defer src="ai_service.js?v=20261205-1"></script>
-<script defer src="subscription_service.js?v=20261205-1"></script>
-<script defer src="app.js?v=20261205-1"></script>
+<script defer src="copy.js?v=20261205-2"></script>
+<script defer src="study_notes_data.js?v=20261205-2"></script>
+<script defer src="ai_service.js?v=20261205-2"></script>
+<script defer src="subscription_service.js?v=20261205-2"></script>
+<script defer src="app.js?v=20261205-2"></script>
 </body>
 </html>
